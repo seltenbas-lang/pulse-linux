@@ -63,8 +63,9 @@ jobs:
         run: |
           pacman -Sy --noconfirm base-devel git rust sudo
       - name: Build release
+        working-directory: /github/workspace
         run: |
-          sudo -u builder bash -c 'cd /github/workspace && cargo build --release'
+          sudo -u builder cargo build --release
       - name: Create PKGBUILD
         run: |
           mkdir -p pkg
