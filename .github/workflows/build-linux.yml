@@ -80,7 +80,7 @@ jobs:
             license=(MIT)
             depends=(gcc-libs glibc)
             makedepends=(cargo git)
-            source=("git+${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}.git#tag=${GITHUB_REF_NAME}")
+            source=(pulse-linux)
             sha256sums=(SKIP)
             build() {
               cd pulse-linux
