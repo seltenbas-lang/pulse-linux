@@ -62,6 +62,9 @@ jobs:
       - name: Install deps
         run: |
           pacman -Sy --noconfirm base-devel git rust sudo
+      - name: Fix workspace permissions
+        run: |
+          chown -R builder:builder /__w
       - name: Build release
         run: |
           sudo -u builder cargo build --release
