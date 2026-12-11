@@ -94,6 +94,8 @@ jobs:
             cd pkg &&
             sudo -u builder makepkg -sf --noconfirm
           '
+      - name: Copy package from container
+        run: docker run --rm -v "${{ github.workspace }}:/build" arch-builder bash -c 'cp /build/pkg/*.pkg.tar.zst /build/pkg/'
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
