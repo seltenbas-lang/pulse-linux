@@ -1,1 +1,104 @@
-bmFtZTogQnVpbGQgTGludXgKCm9uOgogIHB1c2g6CiAgICB0YWdzOiBbInYqIl0KICB3b3JrZmxvd19kaXNwYXRjaDoKICAgIGlucHV0czoKICAgICAgcHVibGlzaDoKICAgICAgICBkZXNjcmlwdGlvbjogIlB1Ymxpc2ggYXMgYSBHaXRIdWIgUmVsZWFzZSAodjx2ZXJzaW9uPiBmcm9tIHRhZyk7IHVudGljayB0byBvbmx5IGJ1aWxkIGFydGlmYWN0cyIKICAgICAgICB0eXBlOiBib29sZWFuCiAgICAgICAgZGVmYXVsdDogdHJ1ZQogICAgICBwcmVyZWxlYXNlOgogICAgICAgIGRlc2NyaXB0aW9uOiAiTWFyayBhcyBwcmUtcmVsZWFzZSAoYmV0YSkiCiAgICAgICAgdHlwZTogYm9vbGVhbgogICAgICAgIGRlZmF1bHQ6IGZhbHNlCgpwZXJtaXNzaW9uczoKICBjb250ZW50czogd3JpdGUKCmpvYnM6CiAgYnVpbGQtdWJ1bnR1OgogICAgbmFtZTogVWJ1bnR1IC8gTWludCAoLmRlYiwgQXBwSW1hZ2UpCiAgICBydW5zLW9uOiB1YnVudHUtbGF0ZXN0CiAgICBzdGVwczoKICAgICAgLSB1c2VzOiBhY3Rpb25zL2NoZWNrb3V0QHY0CiAgICAgIC0gdXNlczogZHRvbG5heS9ydXN0LXRvb2xjaGFpbkBzdGFibGUKICAgICAgLSBuYW1lOiBJbnN0YWxsIGNhcmdvLWRlYiBjYXJnby1hcHBpbWFnZQogICAgICAgIHJ1bjogfAogICAgICAgICAgY2FyZ28gaW5zdGFsbCBjYXJnby1kZWIgLS1sb2NrZWQKICAgICAgICAgIGNhcmdvIGluc3RhbGwgY2FyZ28tYXBwaW1hZ2UgLS1sb2NrZWQKICAgICAgLSBuYW1lOiBCdWlsZCByZWxlYXNlCiAgICAgICAgcnVuOiBjYXJnbyBidWlsZCAtLXJlbGVhc2UKICAgICAgLSBuYW1lOiBCdWlsZCAuZGViCiAgICAgICAgcnVuOiBjYXJnbyBkZWIKICAgICAgLSBuYW1lOiBCdWlsZCBBcHBJbWFnZQogICAgICAgIHJ1bjogY2FyZ28gYXBwaW1hZ2UKICAgICAgLSBuYW1lOiBVcGxvYWQgYXJ0aWZhY3RzCiAgICAgICAgdXNlczogYWN0aW9ucy91cGxvYWQtYXJ0aWZhY3RAdjQKICAgICAgICB3aXRoOgogICAgICAgICAgbmFtZTogdWJ1bnR1LWFydGlmYWN0cwogICAgICAgICAgcGF0aDogfAogICAgICAgICAgICB0YXJnZXQvZGViaWFuLyouZGViCiAgICAgICAgICAgIHRhcmdldC9hcHBpbWFnZS8qLkFwcEltYWdlCgogIGJ1aWxkLWFyY2g6CiAgICBuYW1lOiBBcmNoIC8gQ2FjaHlPUyAoLnBrZy50YXIuenN0KQogICAgcnVucy1vbjogdWJ1bnR1LWxhdGVzdAogICAgY29udGFpbmVyOiBhcmNobGludXg6bGF0ZXN0CiAgICBzdGVwczoKICAgICAgLSB1c2VzOiBhY3Rpb25zL2NoZWNrb3V0QHY0CiAgICAgIC0gbmFtZTogSW5zdGFsbCBkZXBzCiAgICAgICAgcnVuOiB8CiAgICAgICAgICBwYWNtYW4gLVN5IC0tbm9jb25maXJtIGJhc2UtZGV2ZWwgZ2l0IHJ1c3QKICAgICAgLSBuYW1lOiBCdWlsZCByZWxlYXNlCiAgICAgICAgcnVuOiBjYXJnbyBidWlsZCAtLXJlbGVhc2UKICAgICAgLSBuYW1lOiBDcmVhdGUgUEtHQlVJTEQKICAgICAgICBydW46IHwKICAgICAgICAgIG1rZGlyIC1wIHBrZwogICAgICAgICAgY2F0ID4gcGtnL1BLR0JVSUxEIDw8ICdFT0YnCiAgICAgICAgICBwa2duYW1lPXB1bHNlCiAgICAgICAgICBwa2d2ZXI9JHtHSVRIVUJfUkVGX05BTUUjdn0KICAgICAgICAgIHBrZ3JlbD0xCiAgICAgICAgICBwa2dkZXNjPSJQdWxzZSBtdXNpYyBwbGF5ZXIiCiAgICAgICAgICBhcmNoPSh4ODZfNjQpCiAgICAgICAgICB1cmw9Imh0dHBzOi8vZ2l0aHViLmNvbS9zZWx0ZW5iYXMtbGFuZy9wdWxzZS1saW51eCIKICAgICAgICAgIGxpY2Vuc2U9KE1JVCkKICAgICAgICAgIGRlcGVuZHM9KGdjYy1saWJzIGdsaWJjKQogICAgICAgICAgbWFrZWRlcGVuZHM9KGNhcmdvIGdpdCkKICAgICAgICAgIHNvdXJjZT0oImdpdCske3VybH0uZ2l0I3RhZz0ke3BrZ3Zlcn0iKQogICAgICAgICAgc2hhMjU2c3Vtcz0oU0tJUCkKICAgICAgICAgIGJ1aWxkKCkgewogICAgICAgICAgICBjZCBwdWxzZS1saW51eAogICAgICAgICAgICBjYXJnbyBidWlsZCAtLXJlbGVhc2UgLS1sb2NrZWQKICAgICAgICAgIH0KICAgICAgICAgIHBhY2thZ2UoKSB7CiAgICAgICAgICAgIGNkIHB1bHNlLWxpbnV4CiAgICAgICAgICAgIGluc3RhbGwgLURtNzU1IHRhcmdldC9yZWxlYXNlL3B1bHNlICIke3BrZ2Rpcn0vdXNyL2Jpbi9wdWxzZSIKICAgICAgICAgIH0KICAgICAgICAgIEVPRgogICAgICAtIG5hbWU6IEJ1aWxkIHBhY2thZ2UKICAgICAgICBydW46IHwKICAgICAgICAgIGNkIHBrZwogICAgICAgICAgbWFrZXBrZyAtc2YgLS1ub2NvbmZpcm0KICAgICAgLSBuYW1lOiBVcGxvYWQgYXJ0aWZhY3QKICAgICAgICB1c2VzOiBhY3Rpb25zL3VwbG9hZC1hcnRpZmFjdEB2NAogICAgICAgIHdpdGg6CiAgICAgICAgICBuYW1lOiBhcmNoLWFydGlmYWN0cwogICAgICAgICAgcGF0aDogcGtnLyoucGtnLnRhci56c3QKCiAgcmVsZWFzZToKICAgIG5hbWU6IENyZWF0ZSBSZWxlYXNlCiAgICBuZWVkczogW2J1aWxkLXVidW50dSwgYnVpbGQtYXJjaF0KICAgIGlmOiBnaXRodWIuZXZlbnRfbmFtZSA9PSAncHVzaCcgfHwgaW5wdXRzLnB1Ymxpc2gKICAgIHJ1bnMtb246IHVidW50dS1sYXRlc3QKICAgIHN0ZXBzOgogICAgICAtIHVzZXM6IGFjdGlvbnMvZG93bmxvYWQtYXJ0aWZhY3RAdjQKICAgICAgICB3aXRoOgogICAgICAgICAgcGF0aDogYXJ0aWZhY3RzCiAgICAgIC0gbmFtZTogQ3JlYXRlIHJlbGVhc2UKICAgICAgICB1c2VzOiBzb2Z0cHJvcHMvYWN0aW9uLWdoLXJlbGVhc2VAdjIKICAgICAgICB3aXRoOgogICAgICAgICAgZmlsZXM6IGFydGlmYWN0cy8qKi8qCiAgICAgICAgICBnZW5lcmF0ZV9yZWxlYXNlX25vdGVzOiB0cnVlCiAgICAgICAgICBwcmVyZWxlYXNlOiAke3sgaW5wdXRzLnByZXJlbGVhc2UgfX0K
+name: Build Linux
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publish as a GitHub Release (v<version> from tag); untick to only build artifacts"
+        type: boolean
+        default: true
+      prerelease:
+        description: "Mark as pre-release (beta)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  build-ubuntu:
+    name: Ubuntu / Mint (.deb, AppImage)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install cargo-deb cargo-appimage
+        run: |
+          cargo install cargo-deb --locked
+          cargo install cargo-appimage --locked
+      - name: Build release
+        run: cargo build --release
+      - name: Build .deb
+        run: cargo deb
+      - name: Build AppImage
+        run: cargo appimage
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ubuntu-artifacts
+          path: |
+            target/debian/*.deb
+            target/appimage/*.AppImage
+
+  build-arch:
+    name: Arch / CachyOS (.pkg.tar.zst)
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install deps
+        run: |
+          pacman -Sy --noconfirm base-devel git rust
+      - name: Build release
+        run: cargo build --release
+      - name: Create PKGBUILD
+        run: |
+          mkdir -p pkg
+          cat > pkg/PKGBUILD << 'EOF'
+          pkgname=pulse
+          pkgver=${GITHUB_REF_NAME#v}
+          pkgrel=1
+          pkgdesc="Pulse music player"
+          arch=(x86_64)
+          url="https://github.com/seltenbas-lang/pulse-linux"
+          license=(MIT)
+          depends=(gcc-libs glibc)
+          makedepends=(cargo git)
+          source=("git+${url}.git#tag=${pkgver}")
+          sha256sums=(SKIP)
+          build() {
+            cd pulse-linux
+            cargo build --release --locked
+          }
+          package() {
+            cd pulse-linux
+            install -Dm755 target/release/pulse "${pkgdir}/usr/bin/pulse"
+          }
+          EOF
+      - name: Build package
+        run: |
+          cd pkg
+          makepkg -sf --noconfirm
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: arch-artifacts
+          path: pkg/*.pkg.tar.zst
+
+  release:
+    name: Create Release
+    needs: [build-ubuntu, build-arch]
+    if: github.event_name == 'push' || inputs.publish
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Create release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: artifacts/**/*
+          generate_release_notes: true
+          prerelease: ${{ inputs.prerelease }}
