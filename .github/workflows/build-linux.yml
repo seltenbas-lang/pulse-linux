@@ -85,7 +85,7 @@ jobs:
       - name: Build package
         run: |
           cd pkg
-          makepkg -sf --noconfirm --allow-root
+          BUILDUSER=root makepkg -sf --noconfirm
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
