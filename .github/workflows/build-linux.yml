@@ -50,55 +50,41 @@ jobs:
   build-arch:
     name: Arch / CachyOS (.pkg.tar.zst)
     runs-on: ubuntu-latest
+    container:
+      image: archlinux/archlinux:base-devel
+      options: --user root
     steps:
-      - name: Build Arch Docker image
+      - uses: actions/checkout@v4
+      - name: Build release
+        run: cargo build --release
+      - name: Create PKGBUILD
         run: |
-          docker build -t arch-builder - <<'DOCKER_EOF'
-          FROM archlinux:latest
-          RUN useradd -m builder && \
-              mkdir -p /etc/sudoers.d && \
-              echo "builder ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/builder && \
-              chmod 440 /etc/sudoers.d/builder
-          WORKDIR /build
-          DOCKER_EOF
-      - name: Checkout code
-        uses: actions/checkout@v4
-      - name: Build Arch package
+          mkdir -p pkg
+          cat > pkg/PKGBUILD << 'EOF'
+          pkgname=pulse
+          pkgver=${GITHUB_REF_NAME#v}
+          pkgrel=1
+          pkgdesc="Pulse music player"
+          arch=(x86_64)
+          url="https://github.com/seltenbas-lang/pulse-linux"
+          license=(MIT)
+          depends=(gcc-libs glibc)
+          makedepends=(cargo git)
+          source=(pulse-linux)
+          sha256sums=(SKIP)
+          build() {
+            cd pulse-linux
+            cargo build --release --locked
+          }
+          package() {
+            cd pulse-linux
+            install -Dm755 target/release/pulse "${pkgdir}/usr/bin/pulse"
+          }
+          EOF
+      - name: Build package
         run: |
-          docker run --rm -v "${{ github.workspace }}:/build" arch-builder bash -c '
-            set -x
-            pacman -Sy --noconfirm base-devel git rust &&
-            cd /build &&
-            cargo build --release &&
-            mkdir -p pkg &&
-            cat > pkg/PKGBUILD << "EOF"
-            pkgname=pulse
-            pkgver=${GITHUB_REF_NAME#v}
-            pkgrel=1
-            pkgdesc="Pulse music player"
-            arch=(x86_64)
-            url="https://github.com/seltenbas-lang/pulse-linux"
-            license=(MIT)
-            depends=(gcc-libs glibc)
-            makedepends=(cargo git)
-            source=(pulse-linux)
-            sha256sums=(SKIP)
-            build() {
-              cd pulse-linux
-              cargo build --release --locked
-            }
-            package() {
-              cd pulse-linux
-              install -Dm755 target/release/pulse "${pkgdir}/usr/bin/pulse"
-            }
-            EOF
-            cd pkg &&
-            sudo -u builder makepkg -sf --noconfirm
-            ls -la /build/pkg/
-          '
-      - name: Copy package from container
-        run: |
-          docker run --rm -v "${{ github.workspace }}:/build" arch-builder bash -c 'cp /build/pkg/*.pkg.tar.zst /build/pkg/'
+          cd pkg
+          makepkg -sf --noconfirm
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
