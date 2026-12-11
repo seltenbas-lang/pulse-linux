@@ -55,6 +55,8 @@ jobs:
       options: --user root
     steps:
       - uses: actions/checkout@v4
+      - name: Install rust
+        run: pacman -Sy --noconfirm rust
       - name: Build release
         run: cargo build --release
       - name: Create PKGBUILD
