@@ -50,7 +50,9 @@ jobs:
   build-arch:
     name: Arch / CachyOS (.pkg.tar.zst)
     runs-on: ubuntu-latest
-    container: archlinux:latest
+    container:
+      image: archlinux:latest
+      options: --user builder
     steps:
       - uses: actions/checkout@v4
       - name: Create builder user and sudoers
