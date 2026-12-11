@@ -24,10 +24,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
-      - name: Install cargo-deb cargo-appimage
+      - name: Install cargo-deb cargo-appimage appimagetool
         run: |
           cargo install cargo-deb --locked
           cargo install cargo-appimage --locked
+          sudo apt-get update && sudo apt-get install -y appimagetool
       - name: Build release
         run: cargo build --release
       - name: Build .deb
@@ -48,11 +49,16 @@ jobs:
     container: archlinux:latest
     steps:
       - uses: actions/checkout@v4
+      - name: Create builder user
+        run: |
+          useradd -m builder
+          echo "builder ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
       - name: Install deps
         run: |
-          pacman -Sy --noconfirm base-devel git rust
+          pacman -Sy --noconfirm base-devel git rust sudo
       - name: Build release
-        run: cargo build --release
+        run: |
+          sudo -u builder bash -c 'cd /github/workspace && cargo build --release'
       - name: Create PKGBUILD
         run: |
           mkdir -p pkg
@@ -80,7 +86,7 @@ jobs:
       - name: Build package
         run: |
           cd pkg
-          makepkg -sf --noconfirm
+          sudo -u builder makepkg -sf --noconfirm
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
