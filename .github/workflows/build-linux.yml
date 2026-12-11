@@ -66,6 +66,7 @@ jobs:
       - name: Build Arch package
         run: |
           docker run --rm -v "${{ github.workspace }}:/build" arch-builder bash -c '
+            set -x
             pacman -Sy --noconfirm base-devel git rust &&
             cd /build &&
             cargo build --release &&
@@ -93,6 +94,7 @@ jobs:
             EOF
             cd pkg &&
             sudo -u builder makepkg -sf --noconfirm
+            ls -la /build/pkg/
           '
       - name: Copy package from container
         run: |
