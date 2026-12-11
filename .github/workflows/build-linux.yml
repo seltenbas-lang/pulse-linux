@@ -57,7 +57,7 @@ jobs:
           mkdir -p pkg
           cat > pkg/PKGBUILD << 'EOF'
           pkgname=pulse
-          pkgver=${GITHUB_REF_NAME#v}
+          pkgver=${{ github.ref_name }}
           pkgrel=1
           pkgdesc="Pulse music player"
           arch=(x86_64)
