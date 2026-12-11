@@ -52,7 +52,6 @@ jobs:
     runs-on: ubuntu-latest
     container:
       image: archlinux/archlinux:base-devel
-      options: --user root
     steps:
       - uses: actions/checkout@v4
       - name: Install rust
