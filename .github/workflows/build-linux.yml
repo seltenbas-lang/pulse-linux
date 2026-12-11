@@ -56,6 +56,7 @@ jobs:
       - name: Create builder user and fix permissions
         run: |
           useradd -m builder
+          mkdir -p /etc/sudoers.d
           echo "builder ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/builder
           chmod 440 /etc/sudoers.d/builder
           chown -R builder:builder /__w
