@@ -1,1 +1,3 @@
-Zm4gbWFpbigpIHsKICAgIHByaW50bG4hKCJQdWxzZSBtdXNpYyBwbGF5ZXIgdnt9IiwgZW52ISgiQ0FSR09fUEtHX1ZFUlNJT04iKSk7Cn0K
+fn main() {
+    println!("Pulse music player v{}", env!("CARGO_PKG_VERSION"));
+}
