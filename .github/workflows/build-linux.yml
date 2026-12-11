@@ -65,7 +65,7 @@ jobs:
         uses: actions/checkout@v4
       - name: Build Arch package
         run: |
-          docker run --rm -v "${{ github.workspace }}:/build" arch-builder bash -c '
+          docker run --rm -v "${{ github.workspace }}:/build" -v "${{ github.workspace }}/pkg:/build/pkg" arch-builder bash -c '
             pacman -Sy --noconfirm base-devel git rust &&
             cd /build &&
             cargo build --release &&
@@ -94,8 +94,6 @@ jobs:
             cd pkg &&
             sudo -u builder makepkg -sf --noconfirm
           '
-      - name: Copy package from container
-        run: docker run --rm -v "${{ github.workspace }}:/build" arch-builder bash -c 'cp /build/pkg/*.pkg.tar.zst /build/pkg/'
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
