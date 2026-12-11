@@ -55,7 +55,7 @@ jobs:
       - name: Prepare source for Arch build
         run: |
           mkdir -p pkg
-          cp -r . pkg/pulse-linux
+          rsync -a --exclude=pkg --exclude=target --exclude=.git . pkg/pulse-linux/
       - name: Create PKGBUILD
         run: |
           cat > pkg/PKGBUILD << 'EOF'
