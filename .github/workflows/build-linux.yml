@@ -109,7 +109,7 @@ jobs:
   release:
     name: Create Release
     needs: [build-ubuntu, build-arch]
-    if: github.event_name == 'push' || inputs.publish
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
@@ -120,4 +120,4 @@ jobs:
         with:
           files: artifacts/**/*
           generate_release_notes: true
-          prerelease: ${{ inputs.prerelease }}
+          prerelease: ${{ github.event_name == 'push' && contains(github.ref, 'refs/tags/v') && github.ref_name != github.event.repository.default_branch }}
