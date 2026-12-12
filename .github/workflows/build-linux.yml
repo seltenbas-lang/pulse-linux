@@ -54,8 +54,9 @@ jobs:
       - uses: actions/checkout@v4
       - name: Prepare source for Arch build
         run: |
-          mkdir -p pkg
-          rsync -a --exclude=pkg --exclude=target --exclude=.git . pkg/pulse-linux/
+          mkdir -p pkg/pulse-linux
+          cp Cargo.toml Cargo.lock pkg/pulse-linux/
+          cp -r src pkg/pulse-linux/
           ls -la pkg/
           ls -la pkg/pulse-linux/
       - name: Create PKGBUILD
