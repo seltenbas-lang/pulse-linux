@@ -13,6 +13,10 @@ on:
         description: "Mark as pre-release (beta)"
         type: boolean
         default: false
+      version:
+        description: "Version for manual release (e.g., v0.1.0)"
+        type: string
+        required: false
 
 permissions:
   contents: write
@@ -109,15 +113,31 @@ jobs:
   release:
     name: Create Release
     needs: [build-ubuntu, build-arch]
-    if: github.event_name == 'push'
+    if: github.event_name == 'push' || inputs.publish
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
         with:
           path: artifacts
+      - name: Determine tag
+        id: tag
+        run: |
+          if [[ "${{ github.event_name }}" == "push" ]]; then
+            echo "tag=${{ github.ref_name }}" >> $GITHUB_OUTPUT
+          else
+            VERSION="${{ github.event.inputs.version }}"
+            if [[ -z "$VERSION" ]]; then
+              VERSION=$(grep '^version' Cargo.toml | head -1 | sed 's/version = "\(.*\)"/\1/')
+              VERSION="v$VERSION-$(date +%Y%m%d-%H%M%S)"
+            fi
+            echo "tag=$VERSION" >> $GITHUB_OUTPUT
+            git tag "$VERSION"
+            git push origin "$VERSION"
+          fi
       - name: Create release
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ steps.tag.outputs.tag }}
           files: artifacts/**/*
           generate_release_notes: true
-          prerelease: ${{ github.event_name == 'push' && contains(github.ref, 'refs/tags/v') && github.ref_name != github.event.repository.default_branch }}
+          prerelease: ${{ inputs.prerelease }}
