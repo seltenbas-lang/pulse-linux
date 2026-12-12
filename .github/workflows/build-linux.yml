@@ -55,7 +55,7 @@ jobs:
       - name: Prepare source for Arch build
         run: |
           mkdir -p pkg/pulse-linux
-          cp Cargo.toml pkg/pulse-linux/
+          cp Cargo.toml Cargo.lock pkg/pulse-linux/
           cp -r src pkg/pulse-linux/
           cd pkg
           tar -czf pulse-linux.tar.gz pulse-linux
